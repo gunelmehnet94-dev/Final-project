@@ -111,7 +111,7 @@
 }
 .skill .skill-row .skill-row-left .left img,
 .skill .skill-row .skill-row-left .right img {
-  display: inline-block;
+  display: block;
   margin-bottom: 20px;
 }
 .skill .skill-row .skill-row-right {
