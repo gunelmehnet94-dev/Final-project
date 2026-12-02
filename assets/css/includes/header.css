@@ -1,204 +1,132 @@
-/* HEADER */
-.site-header {
-  width: 100%;
-  padding: 25px 0;
-  background-color: #ffffff;
+.header {
   position: relative;
-  z-index: 999;
+  z-index: 9999;
 }
-/* Yalnız ana səhifənin menyusu */
-.home-page header {
+.bg-home {
   background-color: var(--color-bg);
 }
+.bg-page {
+  background-color: var(--color-white);
+}
 
-.site-header-inner {
+.header-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 7px 0;
 }
 
-.site-logo {
-  --font-rubric: “Rubik”, sans-serif;
-  font-size: 24px;
+.header-row .logo h2 {
+  font-family: var(--font-rubric);
   font-weight: 700;
-  letter-spacing: -0.13px;
-  color: #161c2d;
+  font-size: 28px;
+  line-height: 100%;
+  letter-spacing: -0.16px;
+  color: var(--color-text-primary);
+}
+.header-row .logo a:hover {
   text-decoration: none;
-  white-space: nowrap;
 }
 
-/* NAVBAR */
-.site-navbar {
-  flex: 1;
-  min-width: 0;
-}
-
-.site-header .site-nav-list {
+.header-row .nav-menu ul,
+.header-row .nav-link ul {
   display: flex;
   align-items: center;
-  gap: 32px;
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.header-row .nav-menu ul {
+  gap: 20px;
+}
+.header-row .nav-link ul {
+  gap: 30px;
 }
 
-.site-nav-home {
-  margin-left: auto;
-}
-
-.site-nav-login {
-  margin-left: auto;
-}
-
-/* HOVER ANIMATION */
-@keyframes navPop {
-  0% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-3px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
-/* LINKS */
-.site-header .site-nav-link {
-  display: inline-block;
-  font-size: 15px;
+.header-row .nav-menu ul li a,
+.header-row .nav-link ul li a {
+  font-family: var(--font-roboto);
   font-weight: 700;
+  font-size: 15px;
   line-height: 26px;
-  color: #161c2d;
+  letter-spacing: -0.1px;
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+.header-row .nav-menu .nav-items a:hover,
+.header-row .nav-menu .nav-items a:focus,
+.header-row .nav-link a:hover,
+.header-row .nav-link a:focus {
   text-decoration: none;
-  transition: color 0.3s ease;
+  color: var(--color-secondary, #F0544F);
+}
+#active,
+.header-row .nav-menu .nav-items a.active {
+  color: var(--color-secondary, #F0544F);
 }
 
-.site-header .site-nav-link:hover {
-  color: #f04037 !important;
-  animation: navPop 0.35s ease;
-}
-
-.site-header .site-nav-link.active {
-  color: #f04037;
-}
-
-/* HAMBURGER - DEFAULT */
-.site-menu-toggle,
-.site-hamburger {
-  display: none;
-}
-
-.site-hamburger {
-  align-items: center;
-  justify-content: center;
-  color: #161c2d;
-  cursor: pointer;
-  z-index: 10002;
-}
-
-/* LAPTOP */
-@media (max-width: 1250px) {
-  .site-header-inner {
-    gap: 15px;
+@media (min-width: 600px) {
+  .header-row .mobile-menu,
+  .header-row .mobile-menu .offcanvas-body {
+    display: contents;
   }
-
-  .site-header .site-nav-list {
-    gap: 15px;
+  .header-row .mobile-menu {
+    visibility: visible !important;
+  }
+  .header-row .mobile-menu .offcanvas-header {
+    display: none;
+  }
+}
+/* Tablet */
+@media (max-width: 1000px) {
+  .header-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 28px;
+    padding: 14px 0;
+  }
+  .header-row .nav-menu ul,
+  .header-row .nav-link ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 24px;
+  }
+}
+/* Mobil */
+@media (max-width: 600px) {
+  .header-row {
+    justify-content: space-between;
+      gap: 8px 16px;
+  }
+  .header-row .mobile-menu {
+    background-color: var(--color-bg);
+  }
+    .header-row .logo h2 {
+    font-size: 14px;
+  }
+  .header-row .nav-menu ul li a,
+  .header-row .nav-link ul li a {
+    font-size: 14px;
+  }
+  .header-row .nav-menu ul,
+  .header-row .nav-link ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+  }
+  .header-row .mobile-menu .offcanvas-header {
     justify-content: flex-end;
   }
-
-  .site-nav-home,
-  .site-nav-login {
-    margin-left: 0;
-  }
-}
-
-/* TABLET */
-@media (max-width: 992px) {
-  .site-header-inner {
-    gap: 12px;
-  }
-
-  .site-header .site-nav-list {
-    gap: 10px;
-  }
-
-  .site-header .site-nav-link {
-    font-size: 14px;
-  }
-}
-
-/* MOBILE - ONLY 600px AND BELOW */
-@media (max-width: 600px) {
-  .site-header {
-    padding: 16px 0;
-    z-index: 99999;
-  }
-
-  .site-logo {
-    font-size: 20px;
-  }
-
-  /* Hamburger görünür */
-  .site-hamburger {
-    display: flex;
-  }
-
-  /* Mobil menyu */
-  .site-header .site-navbar {
-    position: fixed;
-    top: 0;
-    right: -280px;
-    width: 260px;
-    max-width: 85vw;
-    height: 100vh;
-    height: 100dvh;
-
-    background-color: #ffffff !important;
-    background-image: none !important;
-    opacity: 1 !important;
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.15);
-    padding: 80px 30px 30px;
-    display: flex;
+  .header-row .nav-menu ul,
+  .header-row .nav-link ul {
     flex-direction: column;
-    transition: right 0.3s ease;
-    z-index: 10001;
-    isolation: isolate;
-  }
-
-  /* Menyunun açılması */
-  .site-menu-toggle:checked ~ .site-navbar {
-    right: 0;
-  }
-
-  /* Linklərin düzülüşü */
-  .site-header .site-nav-list {
-    display: flex;
-    flex-direction: column;
+    flex-wrap: nowrap;
     align-items: flex-start;
-    gap: 20px;
-    width: 100%;
-    padding: 0;
-    margin: 0;
+    justify-content: flex-start;
+    gap: 14px;
   }
-
-  .site-nav-home,
-  .site-nav-login {
-    margin-left: 0;
-  }
-
-  /* Mobil linklər */
-  .site-header .site-nav-link {
-    font-size: 14px;
-    line-height: 20px;
-  }
-
-  /* Mobil hover */
-  .site-header .site-nav-link:hover {
-    color: #f04037 !important;
-    animation: navPop 0.35s ease;
+  .header-row .nav-link {
+    margin-top: 20px;
   }
 }
